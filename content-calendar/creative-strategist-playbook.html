@@ -1,0 +1,243 @@
+<title>Creative Strategist Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research brief a creative strategist acts on this week
+   IDEA a weekly leader page: finding first, evidence chart, then the plan
+   PICTURE ranked bar chart of the top in-window posts, faceless ones in red
+   COLOUR white ground, ink #121212, red #e3120b for faceless/winners, slate #2e6f8e for face-led, pale panels
+   TYPE Source Serif 4 display + Inter text
+   LAYOUT laptop: headline + key figures across, chart full width below; phone: stacked, chart rows stay readable */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#555b60,#9fb0b9);--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#17252c);--rule:light-dark(#d3dbdf,#2a3b44);--grey:light-dark(#b7c2c8,#4b5d66)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.tab{display:inline-block;background:var(--red);color:#fff;font:600 13px Inter,sans-serif;padding:5px 10px;margin-bottom:18px}
+h1{font:700 clamp(32px,4.6vw,50px)/1.06 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+h2{font:700 clamp(26px,3vw,34px)/1.1 "Source Serif 4",Georgia,serif;letter-spacing:-.015em;margin:0 0 8px}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:0 0 6px}
+.lede{font-size:17px;max-width:68ch;margin:0;color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:end}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);gap:0}}
+.sub{color:var(--mute);max-width:70ch;margin:0 0 22px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:26px}
+.fig1{padding:14px 18px 6px 0;border-right:1px solid var(--rule)}
+.fig1:last-child{border-right:0}
+.fig1 b{display:block;font:700 clamp(28px,3vw,36px)/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.fig1 span{font-size:14px;color:var(--mute)}
+.chart{margin-top:30px;border-top:1px solid var(--rule);padding-top:18px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.key{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.6em;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row .who{font-size:14px;line-height:1.3}
+.row .who b{display:block;font-weight:600}
+.row .who i{font-style:normal;color:var(--mute)}
+.bar{height:18px;background:var(--grey)}
+.bar.f{background:var(--red)}
+.bar.m{background:var(--slate)}
+.val{font:600 14px Inter,sans-serif;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.panel{background:var(--panel)}
+.find{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.find div{border-top:1px solid var(--rule);padding:14px 0}
+.find p{margin:0;font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 8px 8px 0;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:8px 8px 8px 0;vertical-align:top}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border:1px solid currentColor;white-space:nowrap}
+.tag.y{color:var(--red)}
+.tag.p{color:var(--slate)}
+.tag.no{color:var(--mute)}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.idea{border-top:3px solid var(--ink);padding-top:12px}
+.idea .num{font:700 34px/1 "Source Serif 4",Georgia,serif;color:var(--red);float:left;margin:0 12px 4px 0}
+.idea h3{font:700 21px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.idea .hooks{margin:10px 0;padding-left:12px;border-left:3px solid var(--red);font-size:15px}
+.idea .hooks p{margin:0 0 4px}
+.idea dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;margin:10px 0 0;font-size:14px}
+.idea dt{color:var(--mute)}
+.idea dd{margin:0}
+.week{display:grid;grid-template-columns:5.5em repeat(7,minmax(0,1fr));gap:4px;font-size:13px}
+.week .h{font-weight:600;padding:6px 4px;border-bottom:2px solid var(--ink)}
+.week .s{font-weight:600;color:var(--mute);padding:8px 4px}
+.cell{padding:8px 6px;background:var(--bg);border:1px solid var(--rule);line-height:1.3}
+.cell b{color:var(--red);font-weight:700;margin-right:4px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols3 ul{margin:0;padding-left:18px;font-size:15px}
+.cols3 li{margin-bottom:6px}
+.limits{font-size:14px;color:var(--mute);max-width:80ch}
+.limits li{margin-bottom:4px}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:860px){.find,.ideas{grid-template-columns:minmax(0,1fr)}.cols3{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:4.5em repeat(7,minmax(5.2em,1fr));min-width:640px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4.2em}.row .bar{grid-column:1/-1;order:3}.fig1{border-right:0;border-bottom:1px solid var(--rule)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}}
+</style>
+
+<section class="band"><div class="wrap">
+  <span class="tab">adsbymayur · research brief</span>
+  <div class="top"><h1>Faceless brand teardowns and ad-format lists are winning for creative strategists right now</h1>
+  <p class="lede">I checked 20 Instagram accounts that post about ad creative for D2C brands, using only their posts from 1 Sep to 30 Nov 2026. The most-engaged posts break down real brands' ads, rank ad formats, or show AI turning one product photo into many ads. A "comment a keyword" offer often pulled as many comments as likes, or more. Several of the top posts never show a face.</p></div>
+  <div class="figs">
+    <div class="fig1"><b>20</b><span>accounts studied (15 qualified, 5 outliers)</span></div>
+    <div class="fig1"><b>Sep–Nov</b><span>2026, posts in that window only</span></div>
+    <div class="fig1"><b>7,256</b><span>best on-niche post: a brand's Meta Ad Library broken down</span></div>
+    <div class="fig1"><b>3,730</b><span>text-only faceless reel from an account with 1.2K followers</span></div>
+  </div>
+
+  <div class="chart" aria-label="Top posts by likes plus comments">
+    <h3>Top posts, 1 Sep – 30 Nov 2026 (likes + comments)</h3>
+    <div class="legend"><span><i class="key" style="background:var(--red)"></i>Faceless</span><span><i class="key" style="background:var(--slate)"></i>Mixed (face small or brief)</span><span><i class="key" style="background:var(--grey)"></i>Face-led</span></div>
+    <div id="bars"></div>
+    <p class="note">Views are hidden on public Instagram pages, so engagement here means likes + comments. Comment counts are inflated when a post asks people to comment a keyword. Numbers marked * come from search snippets, not the post page. Dakota Hermes's "explained" posts may have reached about 3.4K, but the snippet was ambiguous, so the chart shows his confirmed 569.</p>
+  </div>
+</div></section>
+
+<section class="band panel"><div class="wrap">
+  <h2>Seven things the data says</h2>
+  <p class="sub">These patterns showed up across all three groups of accounts. Each one has posts behind it.</p>
+  <div class="find">
+    <div><h3>1. Named-brand teardowns win</h3><p>Breaking down a real brand's ads (how many it runs, which angles, which ad has run longest) got the biggest on-niche numbers: 7,256 (barely.scripted), 5,228 (Chase Chappell on Mosh). Almost nobody does this for US/UK brands without showing a face.</p></div>
+    <div><h3>2. Faceless works if the visual is the point</h3><p>Dakota Hermes' animated "X, explained." series, batubuildsfunnels' text-only reel (3,730 on 1.2K followers), sferro.ai's AI product ads (2,291), and Matt Orlić's text carousels (864) all have no face on the cover.</p></div>
+    <div><h3>3. Comment-a-keyword is near-universal</h3><p>"Comment HOOKS / LIBRARY / PRODUCT and I'll send it" often pulls as many comments as likes, or more: Chase 2,730 comments vs 2,498 likes; Sam Piliero 369 vs 359. Every comment is a lead you can DM.</p></div>
+    <div><h3>4. Lists of ad formats and rated ads get saved</h3><p>"Ad formats for each funnel stage" (1,852), "25 Black Friday ad formats" (536), "10/10 statics" (416). Seasonal timing adds a boost, and these did well even without a CTA.</p></div>
+    <div><h3>5. AI for ads is this season's topic</h3><p>ChatGPT ads (Dara Denney, 1,054), Claude launching Meta ads (Sam Piliero, 728), one product photo turned into many ad styles (2,291). Show the result first, then the method.</p></div>
+    <div><h3>6. Dollar figures and contrarian lines</h3><p>"This sneaky Meta setting just cost $28,841.31" (1,898). "$40 AOV is not a paid media problem." Exact numbers and "X is not Y" hooks beat generic tips.</p></div>
+    <div><h3>7. Landing pages need sharper packaging</h3><p>Plain landing-page tips got 1–21 likes. Packaged with attitude and an offer, they worked: "Still have a sh*t landing page? DM 'lander'" (922). Your page-design service needs this framing.</p></div>
+    <div><h3>What flops</h3><p>"DM me to work together" pitches (0 likes), lifestyle posts on a niche account (3–42), vague strategy with no examples (20), community or webinar plugs (47). Off-niche viral hits, like Nathan Perdriau's AI-costs post at 12.3K, bring followers who won't buy.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The 20 accounts</h2>
+  <p class="sub">English-language, with a US/UK or global audience, posting about D2C ad creative. "Qualified" means 10K+ followers and active in the window. The outliers are smaller or India-focused accounts with standout posts worth copying in format.</p>
+  <div class="scroll"><table class="stack" id="acc"><thead><tr><th>Account</th><th>Followers</th><th>Focus</th><th>Best in-window post</th><th>L+C</th><th>Face</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band panel"><div class="wrap">
+  <h2>10 faceless content ideas</h2>
+  <p class="sub">Hooks in [brackets] are templates: fill in real brands and real numbers you have checked. Each idea is a repeatable series, not a one-off, so three reels a day is sustainable. All of them use voiceover, screen recordings, your green-screen MacBook clips, product footage or motion graphics. They're aimed at founders and marketers at US/UK Shopify brands, and each one ties back to a service you sell.</p>
+  <div class="ideas" id="ideas"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Three reels a day: the weekly grid</h2>
+  <p class="sub">There are 21 slots a week. Morning goes after reach, midday builds trust, and the evening slot either drives leads or covers something timely. Numbers refer to the ideas above. Sunday re-posts last week's two best reels, which still worked for accounts in the research.</p>
+  <div class="scroll"><div class="week" id="week"></div></div>
+</div></section>
+
+<section class="band panel"><div class="wrap">
+  <div class="cols3">
+    <div><h3>Keyword DMs to set up first</h3><ul>
+      <li><b>PLAYBOOK</b>: the full brand teardown (PDF or a Loom video)</li>
+      <li><b>SWIPE</b>: 30 ads rated 10/10, with notes</li>
+      <li><b>FORMATS</b>: an ad-format map for each funnel stage</li>
+      <li><b>ANGLES</b>: a review-mining template</li>
+      <li><b>PRODUCT</b>: a product-shot list for ads</li>
+      <li><b>LANDER</b>: a product-page checklist and audit offer</li>
+    </ul><p class="note">Every DM ends with the same link: "Want this done for your brand? Book a creative audit."</p></div>
+    <div><h3>Faceless production kit</h3><ul>
+      <li>Meta Ad Library and TikTok Creative Center screen recordings</li>
+      <li>Your three green-screen MacBook clips, with content pinned to the screen</li>
+      <li>One animated "explained" template (black background, line icons)</li>
+      <li>One serif text-card template (paper texture, one highlighted phrase)</li>
+      <li>Your own voiceover, recorded in batches of 10–15 scripts</li>
+      <li>Product footage from your shoots, for idea 5</li>
+    </ul></div>
+    <div><h3>How to get to 10K faster</h3><ul>
+      <li>Test new hooks as Instagram trial reels (shown to non-followers) before posting them to the main feed.</li>
+      <li>Track shares and saves per reel, not likes. Make more of whatever lands in your top 20%.</li>
+      <li>Put a company name and a number on every cover.</li>
+      <li>Reply to every keyword comment within an hour.</li>
+      <li>Collaborate with brands you tear down, if they like the breakdown.</li>
+      <li>Don't chase off-niche viral topics: those followers won't buy.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h3>How this was researched, and its limits</h3>
+  <ul class="limits">
+    <li>Our Apify plan blocks the dedicated Instagram scrapers. Three research agents found each account's posts through Google and DuckDuckGo, then read each reel page for likes, comments, date and caption.</li>
+    <li>Views aren't public, so the ranking uses likes + comments. Keyword CTAs inflate comment counts.</li>
+    <li>Some numbers come from search snippets and are marked *. About a dozen reel covers were checked by eye to judge face vs faceless; the rest were inferred from captions.</li>
+    <li>Motion, Foreplay and Barry Hott weren't included: their handles were wrong, hit Instagram's login wall, or the account was too small.</li>
+    <li>Engagement varies a lot from post to post. Use these as patterns to test, not guaranteed results.</li>
+  </ul>
+</div></section>
+
+<script>
+{
+const posts=[
+ {a:"nathan.perdriau",t:"AI-costs hot take (off-niche)",v:12300,f:"n"},
+ {a:"barely.scripted",t:"Brand's Meta Ad Library decoded",v:7256,f:"y"},
+ {a:"realchasechappell",t:"The system to make 1,000 ads/month",v:5228,f:"m"},
+ {a:"batubuildsfunnels",t:"How Hormozi makes 750 ads (text only)",v:3730,f:"y"},
+ {a:"sferro.ai",t:"AI creates product ads instantly",v:2291,f:"y"},
+ {a:"joshcoffy",t:"Meta setting that cost $28,841.31",v:1898,f:"n"},
+ {a:"lgnelmes",t:"Ad formats for each funnel stage",v:1852,f:"m"},
+ {a:"daradenney",t:"ChatGPT ads: what you need to know",v:1054,f:"n"},
+ {a:"markbuildsbrands",t:"Still have a bad landing page? *",v:922,f:"n"},
+ {a:"mattorlic",t:"5 awareness levels (text carousel)",v:864,f:"y"},
+ {a:"sampiliero",t:"Claude can now launch your Meta ads",v:728,f:"m"},
+ {a:"dakota.hermes",t:"Your ad hooks aren't working (animated)",v:569,f:"y"},
+ {a:"anguscowan",t:"10 habits of effective copywriters",v:542,f:"m"},
+ {a:"romina.aminian",t:"10 hooks that always work *",v:488,f:"n"},
+ {a:"alexfedotofff",t:"What's behind a brand doing millions",v:428,f:"y"},
+ {a:"bazouzii",t:"Glossier's best ads that don't look like ads",v:200,f:"n"}
+];
+const max=Math.max(...posts.map(p=>p.v));
+document.getElementById('bars').innerHTML=posts.map(p=>`<div class="row"><div class="who"><b>${p.t}</b><i>@${p.a}</i></div><div class="bar ${p.f==='y'?'f':p.f==='m'?'m':''}" style="width:${(p.v/max*100).toFixed(1)}%"></div><div class="val">${p.v.toLocaleString('en-US')}</div></div>`).join('');
+
+const acc=[
+ ["realchasechappell","281K","Brand growth, ad-volume systems","1,000 ads/month (Mosh)","5,228","m"],
+ ["alexfedotofff","211K","No-BS ad breakdowns, ecom brands","Brand doing millions/month","428","y"],
+ ["sferro.ai","201K","AI tools, AI product ads","AI creates product ads","2,291","y"],
+ ["markbuildsbrands","184K","Ecom brand building (borderline fit)","Bad landing page, DM 'lander' *","922","n"],
+ ["daradenney","142K","Creative strategy, ecom","ChatGPT ads guide","1,054","n"],
+ ["nathan.perdriau","64K","Meta ads, unit economics, DTC","$40 AOV isn't a media problem *","288","n"],
+ ["adswithcami","63K","AI ad creative, UK-based","8 viral AI ad formats","158","m"],
+ ["mattorlic","61K","$100M skincare founder, ad frameworks","5 awareness levels carousel","864","y"],
+ ["bazouzii","37K","Growth partner, native ads","Glossier ads that don't look like ads","200","n"],
+ ["sampiliero","34K","Meta ads for $1M+ brands","Claude launches Meta ads","728","m"],
+ ["joshcoffy","28K","Ecom coach, Meta settings","$28,841 sneaky setting","1,898","n"],
+ ["romina.aminian","23K","Ad formats and hooks","10 hooks that always work *","488","n"],
+ ["dakota.hermes","18K","Ads explained, animated","Your hooks aren't working","569","y"],
+ ["lgnelmes","15K","Creative strategist + ML, ad rating","Ad formats by funnel stage","1,852","m"],
+ ["anguscowan","15K","Retention + copywriting, UK","10 copywriter habits","542","m"],
+ ["barely.scripted","18K","Outlier: India-brand Ad Library teardowns","Brand's Meta playbook decoded","7,256","y"],
+ ["batubuildsfunnels","1.2K","Outlier: funnels, text-only reel","Hormozi's 750 ads","3,730","y"],
+ ["kolton.hustles","3.9K","Outlier: static ad concepts","Static concepts too good to ignore *","1,000","p"],
+ ["tim.techhustles","4.1K","Outlier: winning-ad swipe file","Comment 'Video' for winners *","1,500","p"],
+ ["funnels_and_ads","59K","Outlier: India-leaning AI video tools","Higgsfield tutorial","8,953","p"]
+];
+const lab={y:['y','Faceless'],m:['p','Mixed'],n:['no','Face'],p:['no','Unchecked']};
+document.querySelector('#acc tbody').innerHTML=acc.map(r=>`<tr><td data-l="Account"><b>@${r[0]}</b></td><td class="n" data-l="Followers">${r[1]}</td><td data-l="Focus">${r[2]}</td><td data-l="Best post">${r[3]}</td><td class="n" data-l="L+C">${r[4]}</td><td data-l="Face"><span class="tag ${lab[r[5]][0]}">${lab[r[5]][1]}</span></td></tr>`).join('');
+
+const ideas=[
+ {t:"Meta Ad Library, decoded",svc:"Ad creatives + market research",hooks:["[Ridge] is running [N] ads right now. The one live for [9] months is the one to study.","This brand looks new. Its ad playbook doesn't."],how:"Screen-record the Meta Ad Library on your green-screen MacBook: count active ads, open the longest-running ad, and point out the angle, offer and proof. Voiceover only.",data:"Active ad count, days live, number of angles. All public data from the Ad Library.",cta:"Comment PLAYBOOK for the full teardown",proof:"barely.scripted 7,256 · Chase Chappell 5,228",wk:"2 a week"},
+ {t:"[Concept], explained.",svc:"Ad creatives, landing pages",hooks:["Creative fatigue, explained.","Why your ad needs its own landing page, explained."],how:"A 20–30 second motion-graphic explainer: black background, white line icons, one idea per reel. Build one template in Jitter or Motion and swap the text each time.",data:"One number per explainer, e.g. hook rate or CPM change, from your own tests.",cta:"Comment the topic for the one-page cheat sheet",proof:"dakota.hermes series (569 confirmed, possibly about 3.4K)",wk:"3 a week"},
+ {t:"10/10 ads that should be illegal",svc:"Ad creatives",hooks:["10/10 skincare ads that should be illegal.","G-tier pet brand ads, rated."],how:"A fast montage of real US/UK brand ads, each with a score and a one-line reason on screen. Do one category per episode: skincare, supplements, pet, apparel, home.",data:"Score every ad against the same visible checklist: hook, proof, offer.",cta:"Comment SWIPE for all 30 ads with notes",proof:"lgnelmes 1,852 / 536 / 416",wk:"2 a week"},
+ {t:"How [famous brand] makes [N] ads",svc:"Ad creatives",hooks:["How [AG1] turns one [podcast] into [N] ads.","How [Liquid Death] makes ads nobody skips."],how:"Text-only kinetic typography on a dark background, cut against the brand's public ads. Use public sources only: Ad Library counts, interviews, the brand's own posts.",data:"Ad counts, formats used, posting frequency, with the source shown on screen.",cta:"Comment LIBRARY for the swipe file",proof:"batubuildsfunnels 3,730 on 1.2K followers",wk:"2 a week"},
+ {t:"One product photo → 6 ad styles",svc:"Product photoshoot + ad creatives",hooks:["We shot one product. Here are the 6 ads we made from it.","One photo, six ads: UGC, luxury, comparison, founder note…"],how:"Start with your real product shoot (hands, setup, the final shot), then reveal the six ad styles it became. AI-assisted versions are fine; say so honestly.",data:"Shoot time vs number of ad assets produced. Real CTRs if you've tested them.",cta:"Comment PRODUCT for the ad-ready shot list",proof:"sferro.ai 2,291 · oliver_howells setup-to-final reels (18K in earlier research)",wk:"2 a week"},
+ {t:"Your ads aren't the problem. Your page is.",svc:"Landing and product page design",hooks:["This ad is great. The page it sends you to costs them sales.","Still sending Meta traffic to your homepage?"],how:"Green-screen MacBook: show the ad, tap through, scroll the page it lands on, and mark the mismatches in red. End with your redesigned mock-up.",data:"Simple maths on screen: traffic × conversion rate × AOV. \"Going from 1.5% to 2% conversion = 33% more orders.\"",cta:"Comment LANDER for the checklist and a free audit",proof:"markbuildsbrands 922* · joshcoffy $-loss hook 1,898",wk:"2 a week"},
+ {t:"Ad formats for [stage or season]",svc:"Ad creatives",hooks:["Ad formats for every funnel stage.","25 Q1 ad formats worth every penny."],how:"A fast list reel with real examples of each format (static comparison, founder note, us vs them, review stack, UGC demo). Peg it to the season: BFCM, Q1, Valentine's, summer.",data:"How many formats, and which stage each one is for.",cta:"Comment FORMATS for the map",proof:"lgnelmes 1,852 / 536 · kolton.hustles about 1,000*",wk:"2 a week"},
+ {t:"I read 500 reviews so you don't have to",svc:"Market research",hooks:["I read [500] reviews of the top US [protein powders]. [3] complaints show up everywhere.","Your customers already wrote your next ad."],how:"Screen-record review sites (Amazon, Trustpilot, Reddit), highlight repeated phrases, cluster them into 3 angles, then show the ad each angle becomes.",data:"Counts from your own review mining: \"41 of 500 mentioned taste\".",cta:"Comment ANGLES for the review-mining template",proof:"barely.scripted 745 · Dara Denney research posts",wk:"1 a week"},
+ {t:"AI for ads: what changed this week",svc:"Ad creatives",hooks:["ChatGPT ads are here. What Shopify brands need to know.","Claude can now launch your Meta ads. Should you let it?"],how:"Voiceover over a screen recording of the actual tool or announcement, with a clear verdict for D2C brands. Stay on topic: ads only, no general AI news.",data:"Dates and specs from the official announcement; your own test results.",cta:"Comment GUIDE for the setup guide",proof:"daradenney 1,054 · sampiliero 728",wk:"2 a week"},
+ {t:"Framework cards",svc:"Ad creatives, landing pages",hooks:["These 5 awareness levels decide which ad you should run.","The 7 images every product page needs."],how:"Serif text cards on a paper texture with one phrase highlighted, shown as reel slides with voiceover, or posted as a carousel.",data:"Use a framework you can defend, with your own examples.",cta:"Comment the framework name for the PDF",proof:"mattorlic 864 · anguscowan 542 · romina.aminian 488*",wk:"1 a week"}
+];
+document.getElementById('ideas').innerHTML=ideas.map((d,i)=>`<article class="idea"><span class="num">${i+1}</span><h3>${d.t}</h3><p class="note" style="margin:0">${d.svc} · ${d.wk}</p><div class="hooks">${d.hooks.map(h=>`<p>“${h}”</p>`).join('')}</div><dl><dt>Make it</dt><dd>${d.how}</dd><dt>Data</dt><dd>${d.data}</dd><dt>CTA</dt><dd>${d.cta}</dd><dt>Proof</dt><dd>${d.proof}</dd></dl></article>`).join('');
+
+const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const slots=[["Morning: reach",[[1,"Ad Library decoded"],[3,"10/10 ads"],[4,"How brand makes ads"],[1,"Ad Library decoded"],[3,"10/10 ads"],[4,"How brand makes ads"],[0,"Repost best reel"]]],
+ ["Midday: trust",[[2,"Explained"],[8,"500 reviews"],[7,"Formats"],[2,"Explained"],[10,"Framework cards"],[7,"Formats"],[2,"Explained"]]],
+ ["Evening: leads or news",[[6,"Your page is the problem"],[5,"1 photo → 6 ads"],[9,"AI for ads"],[6,"Your page is the problem"],[5,"1 photo → 6 ads"],[9,"AI for ads"],[0,"Repost 2nd best"]]]];
+let w='<div></div>'+days.map(d=>`<div class="h">${d}</div>`).join('');
+slots.forEach(s=>{w+=`<div class="s">${s[0]}</div>`+s[1].map(c=>`<div class="cell">${c[0]?`<b>${c[0]}</b>`:''}${c[1]}</div>`).join('');});
+document.getElementById('week').innerHTML=w;
+}
+</script>
