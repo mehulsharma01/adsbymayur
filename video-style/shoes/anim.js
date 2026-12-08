@@ -1,92 +1,37 @@
-/* Sneaker drop reel: no voice, no text. 120 bpm grid, every cut on a beat or 8th note.
-   Product first (light stage, then cobalt close-up cards), then the photoshoot full-bleed,
-   a fast recap of the shoot, and a hold on the on-feet close-up. */
-const BPM=120,BL=60/BPM,H=BL/2;
-const E={out:p=>1-Math.pow(1-p,3),expo:p=>p>=1?1:1-Math.pow(2,-10*p),inout:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,lin:p=>p};
-const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-
-/* [image, kind, width px, enter, length in seconds] */
-const P=[
- ['p-hero','stage',1180,'zoom',BL],
- ['p-side1','stage',1320,'right',BL],
- ['p-side2','stage',1320,'left',BL],
- ['p-top','stage',1500,'down',BL],
- ['p-back','stage',1300,'zoom',BL],
- ['p-toe','cobalt',880,'tiltL',H],
- ['p-eyelet','cobalt',880,'tiltR',H],
- ['p-heel','cobalt',880,'tiltL',H],
- ['p-sole','cobalt',880,'tiltR',H],
- ['p-hero','stage',1180,'punch',BL],
- /* the shoot */
- ['s4','full',0,'push',2*BL],
- ['s2','full',0,'left',2*BL],
- ['s3','full',0,'push',2*BL],
- ['s1','full',0,'right',2*BL],
- ['s5','full',0,'up',2*BL],
- /* recap on 8ths */
- ['s1','full',0,'cut',H],['s2','full',0,'cut',H],['s4','full',0,'cut',H],['s5','full',0,'cut',H],
- /* hold */
- ['s3','full',0,'end',3.5*BL],
-];
-const STAGE={'p-hero':'#ECEBF0','p-side1':'#EDEDEF','p-side2':'#EBEBED','p-top':'#ECECEE','p-back':'#EAEAED'};
-let t=0;const SHOTS=P.map(([src,kind,w,enter,d])=>{const s={src,kind,w,enter,a:t,b:t+d};t+=d;return s});
-const DUR=+t.toFixed(3);
-const PHOTO_START=SHOTS.find(s=>s.kind==='full').a;
-
-const cv=document.getElementById('cv'),flash=document.getElementById('flash');
-let pending=0;
-SHOTS.forEach((s,i)=>{
- const el=document.createElement('div');el.className='sh '+s.kind;if(s.kind==='stage')el.style.background=STAGE[s.src];el.style.zIndex=i+1;
- const mv=document.createElement('div');mv.className='mv';
- const im=new Image();pending++;im.onload=im.onerror=()=>pending--;im.src='img/'+s.src+'.jpg';
- if(s.kind!=='full')im.style.width=s.w+'px';
- mv.appendChild(im);el.appendChild(mv);cv.appendChild(el);s.el=el;s.mv=mv;s.im=im;
-});
-
-function shotXform(s,t){
- const u=t-s.a,L=s.b-s.a,e=E.expo(cl(u/0.32)),drift=u/L;
- let x=0,y=0,sc=1,r=0;
- switch(s.enter){
-  case 'zoom': sc=1.22-0.22*e+0.04*drift;break;
-  case 'punch':sc=1.3-0.3*e+0.06*E.inout(cl(drift));break;
-  case 'right':x=260*(1-e);sc=1.02+0.04*drift;break;
-  case 'left': x=-260*(1-e);sc=1.02+0.04*drift;break;
-  case 'down': y=-240*(1-e);sc=1+0.05*drift;break;
-  case 'up':   y=260*(1-e);sc=1.04+0.04*drift;break;
-  case 'tiltL':r=-7*(1-e)-1.5;sc=1.1-0.1*e+0.03*drift;y=120*(1-e);break;
-  case 'tiltR':r=7*(1-e)+1.5;sc=1.1-0.1*e+0.03*drift;y=120*(1-e);break;
-  case 'push': sc=1.16-0.12*e+0.05*drift;break;
-  case 'cut':  sc=1.12-0.06*e;break;
-  case 'end':  sc=1.14-0.1*e+0.1*E.inout(cl(drift));break;
+/* Sneaker drop, adsbymayur style, no voice and no text.
+   Uses engine/anim-engine.js (A, pop, slideIn, sfx, F, Q, E) and engine/pkg.js (beat grid, blob pulse, frame punch).
+   Cuts sit on a 120 bpm grid: hook 4 beats, each shoot frame 3 beats, last frame 4 beats. */
+const DUR=10;
+function ring(el,t0){el=$(el);FN.push(t=>{const p=E.out(cl((t-t0)/.35));if(p<=0){el.style.boxShadow='';return}
+ const ph=((t-t0)%0.5)/0.5,k=Math.exp(-ph*5);
+ el.style.boxShadow=`0 0 0 ${7*p}px #B6F07A,0 0 0 ${(7+10+8*k)*p}px rgba(182,240,122,${.22+.18*k}),0 60px 110px -40px rgba(14,18,13,.5)`})}
+function buildAnim(){
+ const S=[null,0,2,3.5,5,6.5,8];const N=6;
+ for(let n=1;n<=N;n++){
+  const fr=F(n),a=S[n],b=n<N?S[n+1]:DUR+1;
+  FN.push(t=>{fr.style.display=(t>=a&&t<b+.75)?'block':'none'});fr.style.zIndex=n;
+  if(n>1){A(fr,'y',[[a,1920],[a+.62,0,'expo']]);sfx('whoosh',a-.06,-19)}
+  if(n<N)A(fr,'y',[[b,0],[b+.62,-380,'expo']]);
+  A(fr,'s',[[a,1],[b+.7,1.03,'lin']]);
+  const bl=fr.querySelectorAll('.blob');A(bl[0],'x',[[a,0],[b+.7,70,'lin']]);A(bl[1],'x',[[a,0],[b+.7,-60,'lin']]);
  }
- return {x,y,sc,r};
+ /* F1: the product lands on a lime glow */
+ const g=Q(1,'.glow')[0],pr=Q(1,'.prod')[0],fl=Q(1,'.floor')[0];
+ A(g,'o',[[0,0],[.5,1,'out']]);A(g,'s',[[0,.6],[.9,1,'expo'],[2.6,1.08,'lin']]);
+ slideIn(pr,.12,260,10,-4);sfx('pop',.15,-19);
+ A(pr,'s',[[.12,1],[1.0,1,'lin'],[2.6,1.06,'inout']]);
+ A(fl,'o',[[.12,0],[.7,1,'out']]);A(fl,'s',[[.12,.6],[.8,1,'expo']]);
+ /* F2–F6: one photo card per frame, tilt settles, photo slowly pushes in */
+ for(let n=2;n<=N;n++){
+  const a=S[n],b=n<N?S[n+1]:DUR,card=Q(n,'.ph')[0],img=card.querySelector('img'),r=n%2?2:-2;
+  A(card,'r',[[a,r*4],[a+.9,r,'back']]);
+  A(img,'s',[[a,1.14],[b+.6,1.0,'out']]);
+ }
+ /* F4 is the on-feet product shot: lime ring on the card */
+ ring(Q(4,'.ph')[0],S[4]+.5);sfx('ding',S[4]+.5,-19);
+ /* F6 ending: the glow breathes back in behind the last card */
+ const g6=Q(6,'.glow')[0];A(g6,'o',[[S[6],0],[S[6]+.8,.55,'out']]);
+ window.render=render;window.DUR=DUR;window.SFX=SFX;window.SCUE=S;window.isReady=()=>[...document.images].every(i=>i.complete);
+ render(0);
+ if(q.has('play')){const t0=performance.now();const loop=n=>{render(((n-t0)/1000)%DUR);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }
-
-/* downbeat punch on the whole frame */
-function beatPunch(t){const n=Math.floor(t/BL+1e-6),bt=n*BL,k=Math.exp(-(t-bt)/0.11);return 1+(n%4===0?0.012:0.006)*k}
-
-function render(t){
- let cur=null;
- for(const s of SHOTS){const on=t>=s.a&&t<s.b||(s===SHOTS[SHOTS.length-1]&&t>=s.a);s.el.style.display=on?'block':'none';if(on)cur=s}
- if(!cur)return;
- const {x,y,sc,r}=shotXform(cur,t);const bp=beatPunch(t);
- if(cur.kind==='full')cur.mv.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${sc*bp})`;
- else cur.mv.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${r}deg) scale(${sc*bp})`;
- /* white flash into the shoot and into the recap */
- const fl=[PHOTO_START,SHOTS[15].a].map(a=>t>=a?Math.max(0,1-(t-a)/0.18):0);
- flash.style.opacity=Math.max(...fl)*0.85;
-}
-
-/* sound cues (voice-free mix): whoosh into the shoot, pop on close-ups, shutter on shoot cuts */
-const SFX=[];const sfx=(n,t,db)=>SFX.push([n,+t.toFixed(3),db]);
-SHOTS.forEach((s,i)=>{
- if(s.kind==='cobalt')sfx('pop',s.a,-21);
- if(s.kind==='full')sfx('shutter',s.a,i>=15?-22:-19);
- if(s.kind==='stage'&&i>0)sfx('click',s.a,-24);
-});
-sfx('whoosh',PHOTO_START-0.18,-20);sfx('whoosh',SHOTS[15].a-0.15,-23);
-
-window.render=render;window.DUR=DUR;window.SFX=SFX;window.CUTS=SHOTS.map(s=>+s.a.toFixed(3));window.BPM=BPM;
-window.isReady=()=>pending===0;
-render(0);
-if(new URLSearchParams(location.search).has('play')){const t0=performance.now();const loop=n=>{render(((n-t0)/1000)%DUR);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
