@@ -8,7 +8,7 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 | 2 | **Jewellery ad research: 48 UK ads, comment "REBUILD"** | Finished (v3): captions synced, beat-snapped graphics, voice + SFX only | **Liam** `TX3LPaxmHKxFdv7VOQHJ`, 1.1× | 43.7 s |
 | 3 | **This £5 serum breaks 3 rules of selling online** | 7 frames built, script locked. Voice and render still to do. | Liam (planned) | — |
 | 4 | **Sneaker drop: product, then the shoot (no text)** | Finished (v3): 1 product frame in our style, then 5 shoot photos full screen, no voice or captions, SFX only | None (visual-only, asked for by the user) | 9.9 s |
-| 5 | **Sneaker chat reel: "I only have this product photo"** | Finished (v1): chat opener, then 5 shoot photos full screen cut to the music | None. Music: MONTAGEM_XONADA (user's Drive) | 12.6 s |
+| 5 | **Sneaker chat reel: "I only have this product photo"** | Finished (v2): our style, chat on a realistic iPhone, then 5 shoot photos full screen. SFX only, no music | None | 10.9 s |
 
 ---
 
@@ -103,13 +103,15 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 
 ## 5. Sneaker chat reel: "I only have this product photo"
 
-**Brief (from the user):** a chat where the client sends their one product photo, we reply "No problem", then the photoshoot images full screen, fast, cut to music from the user's Google Drive.
+**Brief (from the user):** the client sends their one product photo, we reply "No problem", then the photoshoot images full screen, fast. Follow our video skill.
 
-**Build:** `shoes-chat/` (`index.html` + `anim.js`), rendered with `engine/render.js`. Photos come from `shoes/img/`; the music is kept out of the repo.
-- 0–4.6 s: a chat screen. 0.46 s the client's photo arrives; 1.39 s "I only have this product photo"; 1.9 s we type "No problem"; 3.23 s it sends, ticks turn blue; the chat slowly pushes in.
-- 4.6 s (the music's drop): flowers wall, steps, bench, ledge, hold-up, 2 beats each, full screen.
-- 9.2 s: a 1-beat recap (ledge, flowers, steps, hold-up), ending on the bench close-up.
+**v1 (rejected):** flat full-screen chat, cut to a Drive music track. The chat didn't look right, and music breaks our style.
 
-**Music:** `MONTAGEM_XONADA.mp3` from the user's Drive, from 33.53 s (quiet build) so its drop at 38.13 s lands on the first photo. About 129 bpm; every cut is on a detected beat. Music + pop/typing/click SFX, mixed to −14 LUFS.
+**v2 (current):** `shoes-chat/` uses `kit.css`, `engine/anim-engine.js` and `engine/pkg.js` (120 bpm, every entrance on the 8th-note grid).
+- F1 dark hook (0–5 s): a realistic iPhone (titanium frame, Dynamic Island, glass glare, side buttons, floor shadow, −3° tilt) on a lime glow, with blobs. Inside: a WhatsApp iOS chat built at 390 × 844 pt (light header with green icons, doodle wallpaper, bubble tails, blue ticks).
+  - 0.75 s the client's photo arrives (lime ring at 1.25 s); "typing…" in the header; 1.75 s "I only have this product photo".
+  - 2.25 s the keyboard comes up, we type "No problem" (keys light up), 3.75 s it sends, 4.25 s the ticks turn blue. The phone straightens and pushes in.
+- 5 s: push-up scene change into the shoot. Flowers wall, steps, bench, ledge, then the hold-up shot, full screen, straight cuts every 2 beats, ending on a 2 s hold.
+- Sound: no music. Soft thud on each cut, whoosh into the shoot, pop on incoming messages, tick on the ring, typing, a click on send, a shutter on the photo cuts. About −13 LUFS.
 
-**Departure from the locked style (asked for by the user):** background music, no voice, no captions.
+**Departure from the locked style (asked for by the user):** no voice, no captions or headlines.

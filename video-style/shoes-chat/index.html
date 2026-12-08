@@ -1,50 +1,123 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Sneaker reel: client chat, then the shoot (cut to the music)</title>
+<title>Sneaker reel: client chat on an iPhone, then the shoot (adsbymayur style)</title>
+<link rel="stylesheet" href="../kit.css">
 <style>
-/* 1080x1920. 0–4.6 s: a chat. The client sends their only product photo, we reply "No problem".
-   On the music's drop the 5 shoot photos go full screen, cut on the beat. */
-*{box-sizing:border-box}html,body{margin:0;background:#000}
-#cv{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,system-ui,sans-serif}
-#chat{position:absolute;inset:0;background:#EFE7DE;transform-origin:50% 45%}
-#chat .wp{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(#d9cfc3 2.2px,transparent 2.6px),radial-gradient(#e3d9cd 1.6px,transparent 2px);background-size:46px 46px,46px 46px;background-position:0 0,23px 23px}
-.hd{position:absolute;left:0;right:0;top:0;height:250px;background:#008069;color:#fff}
-.sb{position:absolute;left:56px;right:56px;top:34px;display:flex;justify-content:space-between;font:600 34px/1 Inter}
-.sb i{font-style:normal;letter-spacing:4px}
-.who{position:absolute;left:28px;top:118px;display:flex;align-items:center;gap:22px}
-.who svg{width:50px;height:50px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.av{width:96px;height:96px;border-radius:50%;background:#DFE5E7 url(../shoes/img/client.jpg) 50% 50%/cover}
-.nm b{display:block;font:600 44px/1.1 Inter}.nm small{display:block;font:400 30px/1.2 Inter;opacity:.85;margin-top:6px}
-.ic{position:absolute;right:40px;top:142px;display:flex;gap:52px}.ic svg{width:52px;height:52px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.date{position:absolute;left:50%;top:560px;transform:translateX(-50%);background:#fff;color:#54656F;font:500 30px/1 Inter;padding:14px 26px;border-radius:16px;box-shadow:0 1px 1px rgba(0,0,0,.12)}
-.bub{position:absolute;max-width:800px;border-radius:24px;box-shadow:0 2px 1.5px rgba(11,20,26,.14);font:400 46px/1.3 Inter;color:#111B21;transform-origin:0 100%}
-.in{left:36px;background:#fff;border-top-left-radius:6px}
-.out{right:36px;background:#D9FDD3;border-top-right-radius:6px;transform-origin:100% 100%}
-.bub .tx{padding:18px 26px 14px 28px;display:flex;align-items:flex-end;gap:22px;white-space:nowrap}
-.bub .tm{font:400 28px/1 Inter;color:#667781;margin-bottom:4px;display:flex;align-items:center;gap:8px}
-.bub .tm svg{width:40px;height:26px}
-.img{padding:8px}.img .ph{position:relative;width:780px;height:439px;border-radius:18px;overflow:hidden}
-.img .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.img .ph .tm{position:absolute;right:18px;bottom:14px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.bar{position:absolute;left:24px;right:24px;top:1560px;height:112px;display:flex;gap:18px}
-.fld{flex:1;background:#fff;border-radius:56px;display:flex;align-items:center;padding:0 36px;font:400 44px/1 Inter;color:#8696A0;box-shadow:0 1px 1px rgba(0,0,0,.1)}
-.fld.on{color:#111B21}.fld .car{display:inline-block;width:3px;height:50px;background:#00A884;margin-left:4px}
-.snd{width:112px;height:112px;border-radius:50%;background:#00A884;display:grid;place-items:center}
-.snd svg{width:52px;height:52px;fill:#fff}
-.shot{position:absolute;inset:0;display:none;overflow:hidden;background:#000}
-.shot img{width:1080px;height:1920px;object-fit:cover;display:block;will-change:transform}
+/* F1 dark hook (DESIGN-SYSTEM §6): realistic iPhone on a lime glow, showing a WhatsApp iOS chat.
+   The phone is built at native 390x844 pt and scaled 1.36x. F2–F6: the shoot photos full screen. */
+.glow{background:radial-gradient(closest-side,rgba(182,240,122,.30),rgba(182,240,122,0))}
+.phw{position:absolute;left:260px;top:262px;width:412px;height:866px;transform-origin:0 0}
+.phn{position:absolute;inset:0;transform-origin:50% 50%}
+.frm{position:absolute;inset:0;border-radius:62px;padding:3px;background:linear-gradient(135deg,#d9dadc 0%,#8e9093 22%,#f4f4f5 48%,#7c7e81 74%,#c9cacc 100%);box-shadow:0 70px 90px -40px rgba(0,0,0,.8),0 24px 30px -16px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.5)}
+.bez{width:100%;height:100%;border-radius:59px;background:#050505;padding:8px;box-shadow:inset 0 0 0 1.5px #1d1d1f}
+.scr{position:relative;width:390px;height:844px;border-radius:51px;overflow:hidden;background:#EFEAE2;font-family:-apple-system,Inter,sans-serif;color:#111B21;display:flex;flex-direction:column}
+.isl{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:99px;background:#000;z-index:9}
+.gls{position:absolute;inset:0;z-index:8;pointer-events:none;border-radius:51px;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 72%,rgba(255,255,255,.06) 100%)}
+.btn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#6f7173,#d5d6d8,#7c7e81)}
+.flr{position:absolute;left:12%;right:12%;bottom:-40px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(6px)}
+/* iOS status bar + WhatsApp header */
+.top{flex:none;background:rgba(246,246,246,.96);border-bottom:.5px solid rgba(0,0,0,.18);z-index:5}
+.sbar{height:50px;display:flex;align-items:center;justify-content:space-between;padding:8px 30px 0 46px;font:600 17px/1 -apple-system,Inter,sans-serif;color:#000}
+.sbar .r{display:flex;gap:6px;align-items:center}
+.sig{display:flex;gap:2px;align-items:flex-end;height:11px}.sig i{width:3px;background:#000;border-radius:1px}
+.bat{width:25px;height:12px;border:1.2px solid rgba(0,0,0,.4);border-radius:3.5px;padding:1.2px}.bat i{display:block;height:100%;width:80%;background:#000;border-radius:1.5px}
+.hdr{height:52px;display:flex;align-items:center;padding:0 12px 4px 6px;gap:8px}
+.hdr svg{flex:none;stroke:#1DAB61;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cnt{font:400 17px/1 -apple-system,Inter;color:#1DAB61;margin-left:-6px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;background:#ccc url(../shoes/img/client.jpg) 50% 50%/cover}
+.who{flex:1;min-width:0}.who b{display:block;font:600 16.5px/1.15 -apple-system,Inter}.who small{display:block;font:400 12.5px/1.2 -apple-system,Inter;color:#667781}
+.hic{display:flex;gap:22px;margin-right:6px}
+/* chat area: messages sit at the bottom and push up, like the real app */
+.area{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 8px 8px;overflow:hidden}
+.wpp{position:absolute;inset:0;opacity:.55;background-size:120px 120px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23cfc6b8' stroke-width='1.3' stroke-linecap='round'><circle cx='18' cy='20' r='7'/><path d='M60 10l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z'/><path d='M96 22c0-5 8-5 8 0 0-5 8-5 8 0 0 6-8 10-8 10s-8-4-8-10z'/><rect x='12' y='62' width='18' height='14' rx='3'/><path d='M54 70h20M64 60v20'/><path d='M92 66a10 10 0 1 0 14 10'/><path d='M14 104q8-10 16 0'/><circle cx='64' cy='104' r='3'/><path d='M94 98l14 14M108 98l-14 14'/></svg>")}
+.m{position:relative;flex:none;overflow:hidden}
+.d{align-self:center;margin:6px 0 8px;background:#fff;border-radius:8px;padding:5px 10px;font:500 12.5px/1 -apple-system,Inter;color:#54656F;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+.b{position:relative;max-width:300px;margin:2px 0;border-radius:9px;box-shadow:0 1px .5px rgba(11,20,26,.13);font:400 16.5px/1.3 -apple-system,Inter;transform-origin:0 100%}
+.b.i{background:#fff;margin-left:8px;border-top-left-radius:0}
+.b.o{background:#DCF8C6;margin-left:auto;margin-right:8px;border-top-right-radius:0;transform-origin:100% 100%}
+.b.i:before,.b.o:before{content:"";position:absolute;top:0;width:10px;height:13px}
+.b.i:before{left:-8px;background:linear-gradient(225deg,#fff 50%,transparent 50%)}
+.b.o:before{right:-8px;background:linear-gradient(135deg,#DCF8C6 50%,transparent 50%)}
+.tx{padding:6px 9px 7px 10px;display:flex;align-items:flex-end;gap:10px;white-space:nowrap}
+.tm{font:400 11px/1 -apple-system,Inter;color:#667781;display:flex;align-items:center;gap:3px;margin-bottom:1px}
+.tm svg{width:17px;height:11px}
+.b.pic{padding:3px;width:268px}
+.b.pic .p{position:relative;width:262px;height:147px;border-radius:7px;overflow:hidden}
+.b.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.b.pic .tm{position:absolute;right:7px;bottom:5px;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.6)}
+/* input bar + keyboard */
+.inp{flex:none;background:#F6F6F6;border-top:.5px solid rgba(0,0,0,.15);display:flex;align-items:center;gap:10px;padding:7px 10px 7px 10px;z-index:5}
+.inp svg{flex:none;stroke:#1DAB61;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fld{flex:1;height:34px;border-radius:18px;background:#fff;border:.5px solid #D1D1D6;display:flex;align-items:center;padding:0 12px;font:400 16.5px/1 -apple-system,Inter;color:#111B21}
+.car{display:inline-block;width:2px;height:20px;background:#1DAB61;margin-left:1px}
+.snd{width:32px;height:32px;border-radius:50%;background:#1DAB61;display:none;place-items:center}
+.snd svg{stroke:none;fill:#fff}
+.home{flex:none;height:28px;background:#F6F6F6;position:relative;z-index:5}
+.home:after{content:"";position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#000}
+.kb{flex:none;height:0;overflow:hidden;background:#D1D4DA;z-index:5}
+.kbi{height:291px;padding:8px 3px 0;display:flex;flex-direction:column;gap:11px}
+.row{display:flex;justify-content:center;gap:6px}
+.k{height:42px;width:32px;border-radius:5px;background:#fff;box-shadow:0 1px 0 #898A8D;display:grid;place-items:center;font:400 22px/1 -apple-system,Inter;color:#000}
+.k.g{background:#ABB0BA}.k.w{width:42px}.k.sp{width:186px;font-size:16px}.k.rt{width:88px;font-size:16px}
+.k.on{background:#ABB0BA}
+/* photo frames */
+.ph{position:absolute;inset:0;overflow:hidden;background:#000}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 55%}
+#grain{position:absolute;inset:-120px;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
 </style></head><body>
 <div id="cv">
- <div id="chat"><div class="wp"></div>
-  <div class="hd"><div class="sb"><span>9:41</span><i>●●● ▮</i></div>
-   <div class="who"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><div class="av"></div><div class="nm"><b>Client</b><small>online</small></div></div>
-   <div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg><svg viewBox="0 0 24 24"><path d="M5 3.5h3.5l2 5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg></div></div>
-  <div class="date">Today</div>
-  <div class="bub in img" id="m1" style="top:640px"><div class="ph"><img src="../shoes/img/client.jpg" alt=""><span class="tm">10:42</span></div></div>
-  <div class="bub in" id="m2" style="top:1130px"><div class="tx">I only have this product photo<span class="tm">10:42</span></div></div>
-  <div class="bub out" id="m3" style="top:1270px"><div class="tx">No problem<span class="tm">10:43<svg viewBox="0 0 18 11"><path id="tk" d="M1 6l3 3 6-7M7 8.5l1 .5 6-7" fill="none" stroke="#8696A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
-  <div class="bar"><div class="fld" id="fld"><span id="ft">Message</span></div><div class="snd"><svg viewBox="0 0 24 24"><path d="M3 20.5V14l9-2-9-2V3.5L22 12z"/></svg></div></div>
- </div>
+<section class="fr" id="f1" style="--bg:#0E120D;--blob:rgba(182,240,122,.06)">
+ <div class="blob" style="width:980px;height:1080px;left:-460px;top:-320px"></div><div class="blob" style="width:860px;height:920px;right:-420px;top:760px"></div>
+ <div class="glow" style="left:40px;top:300px;width:1000px;height:1100px"></div>
+ <div class="phw" id="phw"><div class="phn" id="phn">
+  <div class="flr"></div>
+  <i class="btn" style="left:-3px;top:150px;height:30px"></i><i class="btn" style="left:-3px;top:205px;height:58px"></i><i class="btn" style="left:-3px;top:275px;height:58px"></i><i class="btn" style="right:-3px;top:225px;height:92px"></i>
+  <div class="frm"><div class="bez"><div class="scr">
+   <div class="isl"></div><div class="gls"></div>
+   <div class="top">
+    <div class="sbar"><span>9:41</span><span class="r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5L1 4.2a10 10 0 0 1 14 0z" fill="#000"/></svg><span class="bat"><i></i></span></span></div>
+    <div class="hdr"><svg width="13" height="22" viewBox="0 0 13 22"><path d="M11 2L2 11l9 9"/></svg><span class="cnt">12</span><div class="av"></div><div class="who"><b>Client</b><small id="st">online</small></div>
+     <div class="hic"><svg width="26" height="20" viewBox="0 0 26 20"><rect x="1.5" y="3" width="16" height="14" rx="3.5"/><path d="M17.5 8.5l6.5-4v11l-6.5-4"/></svg><svg width="21" height="21" viewBox="0 0 24 24"><path d="M5 3.5h3.5l2 5-2.5 1.5a11 11 0 0 0 6 6l1.5-2.5 5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg></div></div>
+   </div>
+   <div class="area"><div class="wpp"></div>
+    <div class="m" id="w0" style="align-self:center"><div class="d">Today</div></div>
+    <div class="m" id="w1"><div class="b i pic" id="b1"><div class="p"><img src="../shoes/img/client.jpg" alt=""><span class="tm">10:42</span></div></div></div>
+    <div class="m" id="w2"><div class="b i" id="b2"><div class="tx">I only have this product photo<span class="tm">10:42</span></div></div></div>
+    <div class="m" id="w3"><div class="b o" id="b3"><div class="tx">No problem<span class="tm">10:43<svg viewBox="0 0 17 11"><path id="tk" d="M1 6l3 3 6-7M7 8.5l1 .5 6-7" fill="none" stroke="#8696A0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></div>
+   </div>
+   <div class="inp"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 3v16M3 11h16"/></svg>
+    <div class="fld" id="fld"><span id="ft"></span></div>
+    <svg id="cam" width="24" height="22" viewBox="0 0 24 22"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"/><circle cx="12" cy="12" r="4"/></svg>
+    <svg id="mic" width="18" height="24" viewBox="0 0 18 24"><rect x="5" y="2" width="8" height="13" rx="4"/><path d="M2 11a7 7 0 0 0 14 0M9 18v4"/></svg>
+    <div class="snd" id="snd"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M3 20.5V14l9-2-9-2V3.5L22 12z"/></svg></div></div>
+   <div class="kb" id="kb"><div class="kbi">
+    <div class="row">QWERTYUIOP</div><div class="row" style="padding:0 18px">ASDFGHJKL</div>
+    <div class="row"><span class="k g w">⇧</span>ZXCVBNM<span class="k g w">⌫</span></div>
+    <div class="row"><span class="k g w">123</span><span class="k g w">☺</span><span class="k sp">space</span><span class="k g rt">return</span></div>
+   </div></div>
+   <div class="home"></div>
+  </div></div></div>
+ </div></div>
+</section>
+<section class="fr" id="f2"><div class="ph"><img src="../shoes/img/s4.jpg" alt=""></div></section>
+<section class="fr" id="f3"><div class="ph"><img src="../shoes/img/s2.jpg" alt=""></div></section>
+<section class="fr" id="f4"><div class="ph"><img src="../shoes/img/s3.jpg" alt=""></div></section>
+<section class="fr" id="f5"><div class="ph"><img src="../shoes/img/s1.jpg" alt=""></div></section>
+<section class="fr" id="f6"><div class="ph"><img src="../shoes/img/s5.jpg" alt=""></div></section>
+<div id="grain"></div>
 </div>
+<script>
+/* keyboard letters */
+document.querySelectorAll('.row').forEach(r=>{r.innerHTML=r.innerHTML.replace(/>([A-Z]+)</g,(m,s)=>'>'+[...s].map(c=>`<span class="k" data-k="${c}">${c.toLowerCase()}</span>`).join('')+'<').replace(/^([A-Z]+)/,(m,s)=>[...s].map(c=>`<span class="k" data-k="${c}">${c.toLowerCase()}</span>`).join(''))});
+document.querySelectorAll('.row').forEach(r=>{if(!r.querySelector('.k')){}});
+const q=new URLSearchParams(location.search);
+function showF(n){document.querySelectorAll('.fr').forEach(f=>f.classList.toggle('on',f.id==='f'+n))}
+const RENDER=q.has('render')||q.has('play');
+window.addEventListener('load',()=>{if(!RENDER)showF(q.get('f')||1);else buildAnim();window.READY=1});
+</script>
+<script>window.WORDS=[];</script>
+<script src="../engine/anim-engine.js"></script>
 <script src="anim.js"></script>
+<script>window.PKGCFG={bpmLo:100,bpmHi:124};</script>
+<script src="../engine/pkg.js"></script>
 </body></html>
