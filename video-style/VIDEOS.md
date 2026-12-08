@@ -7,6 +7,7 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 | 1 | **1 watch, 5 ways to sell it** | Finished (v2): captions on, frame 2 removed, voice + SFX only | Joe (old voice, 1.1×). Re-voice with Liam to match the style. | 44.2 s |
 | 2 | **Jewellery ad research: 48 UK ads, comment "REBUILD"** | Finished (v3): captions synced, beat-snapped graphics, voice + SFX only | **Liam** `TX3LPaxmHKxFdv7VOQHJ`, 1.1× | 43.7 s |
 | 3 | **This £5 serum breaks 3 rules of selling online** | 7 frames built, script locked. Voice and render still to do. | Liam (planned) | — |
+| 4 | **Sneaker drop: product, then the shoot (no text)** | Finished (v1): 20 beat-cut shots, no voice, no captions, SFX only | None (visual-only, asked for by the user) | 11.6 s |
 
 ---
 
@@ -76,3 +77,23 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 **Frames:** hook (3 red ✕ Rule chips) → Rule one → Rule two → Rule three → recap (✕ Rule 1, 2, 3) → fix → CTA. A "RULES BROKEN" counter fills ✕ by ✕.
 
 **Next:** voice the locked script with Liam (1 take, 1.1×), then run the pipeline in `SKILL.md`. Paste the script here, word for word, once it's voiced.
+
+---
+
+## 4. Sneaker drop: product, then the shoot
+
+**Brief (from the user):** show the shoes as product first, then the photoshoot, with no text and fast-moving frames.
+
+**Build:** `shoes/` (`index.html` + `anim.js`). Images come from the "Sneaker Reel Images" artifact (9 product shots) and the 5 photoshoot images; they are kept out of the repo (`shoes/.gitignore`).
+
+**Cut list (120 bpm, every cut on a beat or 8th note):**
+- 0–2.5 s: hero, side L, side R, top, back on a light stage (1 beat each).
+- 2.5–3.5 s: toe, eyelet, heel, sole as cobalt cards (8th notes).
+- 3.5–4 s: hero punch-in.
+- 4–9 s: white flash into the shoot: flowers wall, steps, bench, ledge, hold-up (2 beats each).
+- 9–10 s: recap of the shoot on 8th notes.
+- 10–11.6 s: hold on the bench close-up.
+
+**Sound:** no music. Soft thud on every cut (`score.py … fx`), pop on close-ups, shutter on shoot cuts, whoosh into the shoot. Mixed to about −13 LUFS.
+
+**Departure from the locked style (asked for by the user):** no voice, no captions, no headlines, under 40 s.

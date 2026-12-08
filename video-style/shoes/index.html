@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sneaker drop: product then shoot (no text, fast cuts)</title>
+<style>
+/* 1080x1920, no text. Product shots first on a light stage / cobalt cards, then the photoshoot full-bleed.
+   Every cut sits on a 120 bpm grid (beat 0.5 s, close-ups on 8th notes). */
+*{box-sizing:border-box}
+html,body{margin:0;background:#111}
+#cv{position:relative;width:1080px;height:1920px;overflow:hidden}
+.sh{position:absolute;inset:0;overflow:hidden;display:none}
+.sh.stage{background:#EBEBEE}
+.sh.cobalt{background:radial-gradient(120% 80% at 50% 45%,#2E4FE6 0%,#1B36C4 60%,#122690 100%)}
+.sh.full{background:#000}
+.mv{position:absolute;left:50%;top:50%;will-change:transform}
+.stage img{display:block;--v:linear-gradient(180deg,transparent 0,#000 6%,#000 94%,transparent 100%);--h:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);-webkit-mask-image:var(--v),var(--h);-webkit-mask-composite:source-in;mask-image:var(--v),var(--h);mask-composite:intersect}
+.cobalt img{display:block;border-radius:44px;box-shadow:0 60px 120px -40px rgba(0,0,0,.6),0 0 0 6px rgba(255,255,255,.12)}
+.full .mv{left:0;top:0;width:1080px;height:1920px}
+.full img{display:block;width:1080px;height:1920px;object-fit:cover}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:99}
+</style>
+</head>
+<body>
+<div id="cv"><div id="flash"></div></div>
+<script src="anim.js"></script>
+</body>
+</html>
