@@ -8,6 +8,7 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 | 2 | **Jewellery ad research: 48 UK ads, comment "REBUILD"** | Finished (v3): captions synced, beat-snapped graphics, voice + SFX only | **Liam** `TX3LPaxmHKxFdv7VOQHJ`, 1.1× | 43.7 s |
 | 3 | **This £5 serum breaks 3 rules of selling online** | 7 frames built, script locked. Voice and render still to do. | Liam (planned) | — |
 | 4 | **Sneaker drop: product, then the shoot (no text)** | Finished (v3): 1 product frame in our style, then 5 shoot photos full screen, no voice or captions, SFX only | None (visual-only, asked for by the user) | 9.9 s |
+| 5 | **Sneaker chat reel: "I only have this product photo"** | Finished (v1): chat opener, then 5 shoot photos full screen cut to the music | None. Music: MONTAGEM_XONADA (user's Drive) | 12.6 s |
 
 ---
 
@@ -97,3 +98,18 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 **Departure from the locked style (asked for by the user):** no voice, no captions, no headlines, under 40 s.
 
 **Images:** kept out of the repo (`shoes/.gitignore`). Product photo from the "Sneaker Reel Images" artifact; shoot photos from the user.
+
+---
+
+## 5. Sneaker chat reel: "I only have this product photo"
+
+**Brief (from the user):** a chat where the client sends their one product photo, we reply "No problem", then the photoshoot images full screen, fast, cut to music from the user's Google Drive.
+
+**Build:** `shoes-chat/` (`index.html` + `anim.js`), rendered with `engine/render.js`. Photos come from `shoes/img/`; the music is kept out of the repo.
+- 0–4.6 s: a chat screen. 0.46 s the client's photo arrives; 1.39 s "I only have this product photo"; 1.9 s we type "No problem"; 3.23 s it sends, ticks turn blue; the chat slowly pushes in.
+- 4.6 s (the music's drop): flowers wall, steps, bench, ledge, hold-up, 2 beats each, full screen.
+- 9.2 s: a 1-beat recap (ledge, flowers, steps, hold-up), ending on the bench close-up.
+
+**Music:** `MONTAGEM_XONADA.mp3` from the user's Drive, from 33.53 s (quiet build) so its drop at 38.13 s lands on the first photo. About 129 bpm; every cut is on a detected beat. Music + pop/typing/click SFX, mixed to −14 LUFS.
+
+**Departure from the locked style (asked for by the user):** background music, no voice, no captions.

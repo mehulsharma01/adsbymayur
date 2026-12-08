@@ -4,3 +4,4 @@ out/
 *.wav
 pkg.json
 sfx.json
+music/
