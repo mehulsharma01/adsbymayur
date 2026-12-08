@@ -7,7 +7,7 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 | 1 | **1 watch, 5 ways to sell it** | Finished (v2): captions on, frame 2 removed, voice + SFX only | Joe (old voice, 1.1×). Re-voice with Liam to match the style. | 44.2 s |
 | 2 | **Jewellery ad research: 48 UK ads, comment "REBUILD"** | Finished (v3): captions synced, beat-snapped graphics, voice + SFX only | **Liam** `TX3LPaxmHKxFdv7VOQHJ`, 1.1× | 43.7 s |
 | 3 | **This £5 serum breaks 3 rules of selling online** | 7 frames built, script locked. Voice and render still to do. | Liam (planned) | — |
-| 4 | **Sneaker drop: product, then the shoot (no text)** | Finished (v2): our style, 1 product frame + 5 shoot frames, no voice or captions, SFX only | None (visual-only, asked for by the user) | 9.9 s |
+| 4 | **Sneaker drop: product, then the shoot (no text)** | Finished (v3): 1 product frame in our style, then 5 shoot photos full screen, no voice or captions, SFX only | None (visual-only, asked for by the user) | 9.9 s |
 
 ---
 
@@ -86,11 +86,13 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 
 **v1 (rejected):** 20 fast full-bleed cuts of 9 product shots + the shoot. Not our style.
 
-**v2 (current):** `shoes/` uses `kit.css`, `engine/anim-engine.js` and `engine/pkg.js`, like the jewellery video.
+**v2 (rejected: photos as cards):** `shoes/` uses `kit.css`, `engine/anim-engine.js` and `engine/pkg.js`, like the jewellery video.
 - F1 dark hook (0–2 s): the hero product photo cut out (`img/p-hero-cut.png`), drop shadow and floor shadow, on a lime glow; slides in and settles.
 - F2–F6 (3 beats each, last 4): one photoshoot card per frame (680 × 1209, radius 44), tilt settles, photo pushes in. Scenes: stone, dark, ice, mint, dark. F4 (shoes on feet) gets the lime ring.
 - Push-up scene changes, blobs drift and pulse on the beat, frame punch on downbeats. 120 bpm, every cut on a beat.
 - Sound: no music. Soft thud on each cut (`score.py … fx`), pop on the product, ding on the ring.
+
+**v3 (current):** F1 stays as above (product cut-out on a dark frame with lime glow and blobs). F2–F6 are the shoot photos **full screen**, straight cuts, a small punch-in on each cut then a slow push. No cards, no ring.
 
 **Departure from the locked style (asked for by the user):** no voice, no captions, no headlines, under 40 s.
 
