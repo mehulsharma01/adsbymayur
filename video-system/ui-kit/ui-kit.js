@@ -1,6 +1,6 @@
 const W='color:#fff',K='color:#0E120D',LM=`color:${LIME}`,YEL='#F6C945';
 const I=(p,src,css)=>$(`<img class=a src="img/${src}" style="${css}">`,p);
-const hd=(p,c)=>$(`<div style="left:72px;right:72px;top:118px;height:42px;border-bottom:2px solid currentColor;color:${c};font:600 24px/1 J;letter-spacing:-.01em;z-index:22;opacity:.85"><b class=a style="left:0;font-weight:600">@adsbymayur</b><b class=a style="right:0;font-weight:600">Product page study</b></div>`,p);
+const hd=(p,c,n)=>$(`<div style="left:72px;right:72px;top:118px;height:42px;border-bottom:2px solid currentColor;color:${c};font:600 24px/1 J;letter-spacing:-.01em;z-index:22;opacity:.85"><b class=a style="left:0;font-weight:600">@adsbymayur</b><b class=a style="right:0;font-weight:600">${n||'Product page study'}</b></div>`,p);
 const sky=(p,x=40,z=135)=>{const d=$(`<div style="left:-140px;top:-100px;width:1400px;height:2120px;background:url(img/sky.jpg) ${x}% 4%/auto ${z}%"></div>`,p);return(t,a)=>tf(d,`translateX(${-(t-a)*24}px)`)};
 const pill=(p,txt,x,y,c,col,f=46)=>chip(p,txt,x,y,c,{c:col,f,h:f*2,p:f*.8});
 const quick=(t,a,d=.5)=>oX(P(t,a,d));

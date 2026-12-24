@@ -7,6 +7,7 @@ Everything needed to make an @adsbymayur reel in code. Read `STYLE.md` first.
 | `img/el/` | Cut-out props (tag, box, van, hand, receipt, tape, button, parcel, paper ball) and full-screen textures |
 | `img/r/` | Realistic scenes with a see-through screen: hand holding a phone, laptop on a desk |
 | `ui-kit/ui-kit.js` | Coded screens: iPhone status bar, Safari bar, Google search with typing, suggestions and results, icons, pills |
+| `ui-kit/shop-page.js` | A full mobile product page in code. Price, reviews and delivery rows open and close, so you can show them being added |
 | `engine/shell.html` | Timeline, word-by-word text, transitions, springs, film grain |
 | `sfx/` | Click, pop, marker, typing, whoosh, ding, thud and more |
 | `research/` | Our study of 37 live product pages, 24 Dec 2026 |
@@ -30,3 +31,5 @@ Needs Node with Playwright, Python with numpy, soundfile and Pillow, and ffmpeg.
 `where-is-the-price` also uses `img/wall/<store>.jpg`, the first phone screen of each store in `research/`, with strangers' faces blurred.
 
 Its last scene uses `img/pair_c.png`, a cut-out of any product. The brand's blue shoe cut-out is made from the photos in the private repo.
+
+`five-things` needs the shoe photoshoot from the private repo in `img/s/` (gallery shots `g1`, `g2`, `top`, `back`, `sole`, `toe`, `lace`, `heel`, and `p1` to `p5`), the cut-outs `img/sit_b2.png` and `img/sit_c2.png`, and the store screens in `img/wall/`.
