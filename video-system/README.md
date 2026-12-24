@@ -33,3 +33,5 @@ Needs Node with Playwright, Python with numpy, soundfile and Pillow, and ffmpeg.
 Its last scene uses `img/pair_c.png`, a cut-out of any product. The brand's blue shoe cut-out is made from the photos in the private repo.
 
 `five-things` needs the shoe photoshoot from the private repo in `img/s/` (gallery shots `g1`, `g2`, `top`, `back`, `sole`, `toe`, `lace`, `heel`, and `p1` to `p5`), the cut-outs `img/sit_b2.png` and `img/sit_c2.png`, and the store screens in `img/wall/`.
+
+`five-things-v2` needs the same shoe photos and store screens, plus `img/r/rothys.png`, a phone screenshot of the Rothy's product page (1170 px wide) made with `tools/capture.js`.
