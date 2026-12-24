@@ -1,0 +1,32 @@
+# Video system
+
+Everything needed to make an @adsbymayur reel in code. Read `STYLE.md` first.
+
+| Folder | What is in it |
+| --- | --- |
+| `img/el/` | Cut-out props (tag, box, van, hand, receipt, tape, button, parcel, paper ball) and full-screen textures |
+| `img/r/` | Realistic scenes with a see-through screen: hand holding a phone, laptop on a desk |
+| `ui-kit/ui-kit.js` | Coded screens: iPhone status bar, Safari bar, Google search with typing, suggestions and results, icons, pills |
+| `engine/shell.html` | Timeline, word-by-word text, transitions, springs, film grain |
+| `sfx/` | Click, pop, marker, typing, whoosh, ding, thud and more |
+| `research/` | Our study of 37 live product pages, 24 Dec 2026 |
+| `reels/` | One folder per reel: script, scenes, sound cues |
+| `tools/` | Page capture, build, stills check, sound mix, render |
+
+## Make a reel
+
+```bash
+cd video-system
+tools/setup.sh                                   # photos and logos that are not stored in this public repo
+node tools/capture.js rothys https://...         # real page screenshots
+python3 tools/build.py where-is-the-price        # writes where-is-the-price.html
+node tools/shot.js where-is-the-price.html pv list 0,1.5,4.5   # check stills before rendering
+python3 tools/mix.py reels/where-is-the-price/sfx_cues.py 18.6 voice.wav mixed.wav
+tools/render.sh where-is-the-price 18.6 mixed.wav
+```
+
+Needs Node with Playwright, Python with numpy, soundfile and Pillow, and ffmpeg.
+
+`where-is-the-price` also uses `img/wall/<store>.jpg`, the first phone screen of each store in `research/`, with strangers' faces blurred.
+
+Its last scene uses `img/pair_c.png`, a cut-out of any product. The brand's blue shoe cut-out is made from the photos in the private repo.

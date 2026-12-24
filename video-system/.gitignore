@@ -1,0 +1,11 @@
+# other companies' pages and logos, and brand photos kept in the private repo
+img/r/*.jpg
+img/r/glogo.png
+img/wall/
+img/*.jpg
+img/*.png
+.frames/
+pv/
+/*.html
+*.mp4
+*.wav

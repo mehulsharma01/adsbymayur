@@ -1,0 +1,7 @@
+put('typing',.04,-25,.62);put('click',1.58,-19)
+for x in(1.72,4.9,6.2,8.56,10.62,15.36):W(x,-29)
+for x in(2.66,3.12,3.62):put('ticks',x,-31,.35)
+put('marker',4.26,-22,.4);thud(4.24,-19)
+for i,x in enumerate((9.0,9.12,9.24)):put('pop',x,-28,rate=1+.06*i)
+for i,x in enumerate((11.68,12.36,12.84)):put('marker',x,-24,.3,rate=1+.05*i)
+put('ding',14.77,-30,1.2);thud(17.6,-17);put('pop',17.6,-24)
