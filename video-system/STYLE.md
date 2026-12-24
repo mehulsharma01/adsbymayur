@@ -3,7 +3,7 @@
 ## The video
 - As long as the topic needs. There is no time limit. Put a hook on the first frame; a question the viewer wants answered works well.
 - The viewer must understand every point the first time. Show one point at a time: number and title, what goes wrong, then the fix on the page. Pause about a second between points.
-- Every picture must show the point being made. No decorative people or cut-outs.
+- Every picture must show the point being made. Cut-outs are fine when they do.
 - End with something useful to save, such as a checklist.
 - Interesting first. It is not an explainer.
 - Show that we did the research: real numbers, real pages, and the source on screen.
@@ -15,8 +15,14 @@
 - Words appear one at a time, light then extra bold. A word can sit behind the subject.
 - Fast pushes with motion blur between scenes. Something always moves on the key word.
 
+## Collage look (the owner asked for this style)
+- Black and white cut-outs with a white outline, only the product in colour, on a solid disc.
+- Repeated grids with a wide banner, falling or swinging objects, a dial, strike-throughs, small header line with a number.
+- One idea and one background per frame. Mix black, midnight navy `#0F1736`, orange `#FF6A2B`, cobalt `#1D4FE0` and paper `#F4F1EA`.
+- Green only as a small accent (button, ticks). Sky in one scene at most.
+
 ## Realism
-- Show the page itself, filling the frame. No photos of phones or laptops with a page on the screen.
+- Show the page itself, filling the frame. No photos of phones or laptops with a page on the screen. A phone drawn in code is fine once or twice in a reel.
 - When the script says to add something to a page, add it inside a real-looking page.
 - Only include ChatGPT when the topic is about it. Then use a realistic ChatGPT screen. A website means that website.
 - Google search in the script means a realistic Google search on screen.
@@ -25,7 +31,7 @@
 - Never let props carry the video on their own.
 
 ## Colour
-- Green is primary (`#0E3B27`, lime `#B6F07A`), blue is secondary (`#1D55E0`), then white and black.
+- Unless a reel uses the collage colours above: green is primary (`#0E3B27`, lime `#B6F07A`), blue is secondary (`#1D55E0`), then white and black.
 - Do not use green everywhere. Every reel gets its own mix of backgrounds.
 - Sky background where it helps, never for the whole video.
 - Dark background: white text. Light background: black text.
