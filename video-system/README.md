@@ -35,3 +35,9 @@ Its last scene uses `img/pair_c.png`, a cut-out of any product. The brand's blue
 `five-things` needs the shoe photoshoot from the private repo in `img/s/` (gallery shots `g1`, `g2`, `top`, `back`, `sole`, `toe`, `lace`, `heel`, and `p1` to `p5`), the cut-outs `img/sit_b2.png` and `img/sit_c2.png`, and the store screens in `img/wall/`.
 
 `five-things-v2` needs the same shoe photos and store screens, plus `img/r/rothys.png`, a phone screenshot of the Rothy's product page (1170 px wide) made with `tools/capture.js`.
+
+## Also saved
+
+- `voice/`: the original voice recordings (Liam, ElevenLabs), before speed changes.
+- `reels/good-vs-bad-page/build.js` and `reels/on-discounts/scene.html`: scenes from earlier reels, kept for reference. They were made with an older kit, so they need small changes to run.
+- `tools/cutout.py` removes a background (needs the ISNet model at `model/isnet.onnx`). `tools/cutout_style.py` turns the cut-out black and white with blue shoes and a white outline. `tools/voice_pauses.py` adds pauses to a voice recording. Edit the file names inside before running.
