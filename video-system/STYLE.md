@@ -18,8 +18,9 @@
 ## Collage look (the owner asked for this style)
 - Black and white cut-outs with a white outline, only the product in colour, on a solid disc.
 - Repeated grids with a wide banner, falling or swinging objects, a dial, strike-throughs, small header line with a number.
-- One idea and one background per frame. Mix black, midnight navy `#0F1736`, orange `#FF6A2B`, cobalt `#1D4FE0` and paper `#F4F1EA`.
-- Green only as a small accent (button, ticks). Sky in one scene at most.
+- One idea and one background per frame. Mix the sky photo, lime `#B6F07A`, pale paper `#F4F8EC` and near-black green `#0E140D`. Discs are lime or sky.
+- Never orange, navy or cobalt backgrounds (the owner rejected them, 26 Dec 2026).
+- The first three frames must be clear with the sound off: the problem, the ad, what happens. The product in the ad photo must match the words.
 
 ## Realism
 - Show the page itself, filling the frame. No photos of phones or laptops with a page on the screen. A phone drawn in code is fine once or twice in a reel.
@@ -31,9 +32,8 @@
 - Never let props carry the video on their own.
 
 ## Colour
-- Unless a reel uses the collage colours above: green is primary (`#0E3B27`, lime `#B6F07A`), blue is secondary (`#1D55E0`), then white and black.
-- Do not use green everywhere. Every reel gets its own mix of backgrounds.
-- Sky background where it helps, never for the whole video.
+- Sky blue and lime lead, then pale paper, white and near-black green. Highlight words in lime on dark or sky, dark green `#2F8A1F` on paper.
+- Alternate the backgrounds. No single one for the whole video. Keep text off the clouds.
 - Dark background: white text. Light background: black text.
 - No gradients.
 
@@ -45,5 +45,6 @@
 - Do not use Higgsfield.
 
 ## Honesty
+- Catalogue ads in the Meta Ad Library swap products on each load. Only use an ad with a fixed photo and link as an example.
 - Only numbers we measured or can cite. Say so on screen when a screen is recreated.
 - Blur strangers' faces in screenshots. Name a brand only for something we can show.
