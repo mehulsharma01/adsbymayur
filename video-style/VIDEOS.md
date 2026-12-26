@@ -122,3 +122,15 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 ## Discount vs Reason ads (Dec 2026)
 
 `versus/`: 14 s, 12 real skincare ads in six pairs, keyword REASON. Made after the owner rejected the Ridge teardown and sent "Direct vs Indirect ads" as the format. The source of that reel was not found in the repos checked, so the format was rebuilt from the video.
+
+**Rejected:** same editing as the reel the owner sent, with different content.
+
+---
+
+## One product, five shots (Dec 2026)
+
+`one-take/`: 28 s, a single endless zoom through the studio's own dog harness shoot. Keyword SHOTS. Lime strap = shopper's question, dark strap = the shot that answers it. Loops.
+
+## Looks already used (do not repeat)
+
+Sky with ad grid and pairs; dark research scenes with rings and chips; bento cards; collage cut-outs on discs; phone chat; fast full-screen photo cuts; page teardown; one-take zoom.
