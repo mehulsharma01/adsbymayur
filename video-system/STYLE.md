@@ -44,6 +44,14 @@
 - Few sound effects, no background music.
 - Do not use Higgsfield.
 
+## Clarity (owner's rules, 26 Dec 2026)
+- Show a website whole: full screen or inside a phone. Never a slice of a page under a text bar.
+- No header line on top of a website.
+- Only use people and products the reel is about. Do not reuse the blue-shoe model as decoration.
+- Everything on screen must help the point. If not, remove it.
+- Prefer the studio's own work as the example.
+- Stop the scroll with something to judge in the first two seconds. End with one thing learned and one next step.
+
 ## Honesty
 - Catalogue ads in the Meta Ad Library swap products on each load. Only use an ad with a fixed photo and link as an example.
 - Only numbers we measured or can cite. Say so on screen when a screen is recreated.
