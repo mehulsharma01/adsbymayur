@@ -116,3 +116,9 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 - Sound: no music. Soft thud on each cut, whoosh into the shoot, pop on incoming messages, tick on the ring, typing, a click on send, a shutter on the photo cuts. About −13 LUFS.
 
 **Departure from the locked style (asked for by the user):** no voice, no captions or headlines.
+
+---
+
+## Discount vs Reason ads (Dec 2026)
+
+`versus/`: 14 s, 12 real skincare ads in six pairs, keyword REASON. Made after the owner rejected the Ridge teardown and sent "Direct vs Indirect ads" as the format. The source of that reel was not found in the repos checked, so the format was rebuilt from the video.
