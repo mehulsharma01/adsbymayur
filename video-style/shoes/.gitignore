@@ -1,0 +1,7 @@
+img/
+out/
+*.mp4
+*.wav
+pkg.json
+sfx.json
+music/
