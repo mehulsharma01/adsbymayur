@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const T={decon:'https://thedeconstruct.in/products/gel-sunscreen-for-oily-skin'};
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const T={glass:'https://www.glowrecipe.com/products/glass-skin-kit'};
 await Promise.all(Object.entries(T).map(async([n,u])=>{const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true,locale:'en-US',userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'});const p=await c.newPage();
 await p.goto(u,{waitUntil:'domcontentloaded',timeout:30000});await p.waitForTimeout(7000);
 const hid=await p.evaluate(()=>{const o=[];for(const e of document.querySelectorAll('body *')){const s=getComputedStyle(e);if(s.position!=='fixed'||s.display==='none')continue;const t=(e.innerText||'').trim();const r=e.getBoundingClientRect();
