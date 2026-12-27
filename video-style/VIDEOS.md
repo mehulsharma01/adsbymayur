@@ -131,6 +131,10 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 
 `one-take/`: 28 s, a single endless zoom through the studio's own dog harness shoot. Keyword SHOTS. Lime strap = shopper's question, dark strap = the shot that answers it. Loops.
 
+## 500 clicks. 0 sales. (Dec 2026)
+
+`reel-style/reels/one-click/`: 18.8 s, keyword CHECK. Cursors swarm a button, a dashboard stays at $0, then one tap is followed from a real ad to the wrong page and the right one.
+
 ## Looks already used (do not repeat)
 
-Sky with ad grid and pairs; dark research scenes with rings and chips; bento cards; collage cut-outs on discs; phone chat; fast full-screen photo cuts; page teardown; one-take zoom.
+Sky with ad grid and pairs; dark research scenes with rings and chips; bento cards; collage cut-outs on discs; phone chat; fast full-screen photo cuts; page teardown; one-take zoom; cursor swarm and follow-one-tap.
