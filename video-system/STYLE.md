@@ -31,6 +31,10 @@
 - Build screens and mockups in code, never as generated images. Use our own photoshoots for people and products.
 - Never let props carry the video on their own.
 
+## Edited, not generated (owner's rule, 27 Dec 2026)
+- No AI-generated pictures or scenes. The reel must look like a video somebody edited, not an AI video.
+- Explain the topic with real ads and real pages, in our design, with motion graphics and animation.
+
 ## Colour
 - Sky blue and lime lead, then pale paper, white and near-black green. Highlight words in lime on dark or sky, dark green `#2F8A1F` on paper.
 - Alternate the backgrounds. No single one for the whole video. Keep text off the clouds.

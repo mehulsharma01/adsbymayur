@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const T={decon:'https://thedeconstruct.in/products/gel-sunscreen-for-oily-skin'};
+await Promise.all(Object.entries(T).map(async([n,u])=>{const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true,locale:'en-US',userAgent:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'});const p=await c.newPage();
+await p.goto(u,{waitUntil:'domcontentloaded',timeout:30000});await p.waitForTimeout(7000);
+const hid=await p.evaluate(()=>{const o=[];for(const e of document.querySelectorAll('body *')){const s=getComputedStyle(e);if(s.position!=='fixed'||s.display==='none')continue;const t=(e.innerText||'').trim();const r=e.getBoundingClientRect();
+ if(/When you visit our website/.test(t)||(r.width<140&&r.height<200)||+s.zIndex>1e6){e.style.setProperty('display','none','important');o.push(e.tagName+'.'+String(e.className).slice(0,40)+' '+t.slice(0,30))}}document.documentElement.style.overflow='auto';document.body.style.overflow='auto';return o});
+console.log(n,hid);await p.waitForTimeout(400);await p.setViewportSize({width:390,height:n==='glass'?1300:844});await p.waitForTimeout(800);await p.screenshot({path:n+'_f.png'});
+console.log(JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('h1,h2,button,s,del')].map(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return [e.tagName,(e.innerText||'').slice(0,50),Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height),s.fontFamily.slice(0,30),s.fontSize]}).filter(a=>a[5]&&a[3]<1300).slice(0,20))));
+if(n==='decon'){await p.evaluate(()=>{const h=[...document.querySelectorAll('h1')].find(e=>e.offsetHeight>30);h.innerText='Your phone won’t know you’re wearing sunscreen.'});await p.screenshot({path:'decon_e.png'})}
+}));await b.close()})()
