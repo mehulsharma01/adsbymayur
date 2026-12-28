@@ -133,8 +133,8 @@ Add a row for every new video. Keep each script word for word, as it was voiced.
 
 ## 500 clicks. 0 sales. (Dec 2026)
 
-`reel-style/reels/one-click/`: 18.8 s, keyword CHECK. Cursors swarm a button, a dashboard stays at $0, then one tap is followed from a real ad to the wrong page and the right one.
+`reel-style/reels/one-click/`: 18.8 s, keyword CHECK. The camera slides across an ads table from 500 link clicks to 0 purchases, then one tap is followed from a real ad to the wrong page and the right one.
 
 ## Looks already used (do not repeat)
 
-Sky with ad grid and pairs; dark research scenes with rings and chips; bento cards; collage cut-outs on discs; phone chat; fast full-screen photo cuts; page teardown; one-take zoom; cursor swarm and follow-one-tap.
+Sky with ad grid and pairs; dark research scenes with rings and chips; bento cards; collage cut-outs on discs; phone chat; fast full-screen photo cuts; page teardown; one-take zoom; ads-table slide and follow-one-tap.

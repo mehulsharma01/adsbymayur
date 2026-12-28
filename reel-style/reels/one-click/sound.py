@@ -8,7 +8,8 @@ run('-i','../../../video-system/sfx/click.mp3','-af',f'silenceremove=start_perio
 sfx.make('.');a=sfx._read('v.wav')[:int(SR*DUR)];n=len(a);a=np.concatenate([a,np.zeros(SR*2)])
 g=lambda f:(lambda x:x/abs(x).max())(sfx._read(f))
 pop,hit,ch,ck=[g(f) for f in('pop.wav','soft_hit.wav','soft_chime.wav','ck.wav')]
-ev=[(t,ck,.05) for t in np.linspace(.12,1.15,15)]                      # clicks landing on the button
+ev=[(t,ck,.04) for t in(.1,.2,.3,.42,.56,.74)]                         # the counter ticking up, slowing down
+ev+=[(W(1.76)+.05,ck,.2)]
 ev+=[(W(1.76)-.02,hit,.4),(W(5.56),ck,.3),(W(11.12),ck,.3),(W(11.92)-.05,hit,.22)]
 ev+=[(W(t)-.02,pop,.14) for t in(2.96,4.16,7.6,9.84)]+[(W(10.64)+.3,pop,.14),(W(13.52)+.08,pop,.18),(W(14.4)+.08,pop,.18),(W(15.44),pop,.12)]
 ev+=[(W(17.04)-.34,ch,.12)]
